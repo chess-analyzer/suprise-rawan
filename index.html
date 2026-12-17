@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🎂 عيد ميلاد سعيد يا روان</title>
+<title>عيد ميلاد سعيد يا روان</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -15,8 +15,6 @@ body{
 }
 .twinkle{position:fixed;pointer-events:none;font-size:14px;animation:twinkle 2s ease-in-out infinite;z-index:1}
 @keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.4)}}
-.floating{position:fixed;pointer-events:none;font-size:26px;animation:floatUp linear infinite;opacity:.85;z-index:1}
-@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.85}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
 .balloon{position:fixed;bottom:-100px;width:50px;height:65px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:balloonUp linear infinite;z-index:2;pointer-events:none}
 .balloon::after{content:"";position:absolute;bottom:-20px;left:50%;width:2px;height:24px;background:rgba(255,255,255,.7);transform:translateX(-50%)}
 @keyframes balloonUp{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-110vh) rotate(15deg);opacity:0}}
@@ -98,28 +96,35 @@ body{
 .letterCard p:nth-of-type(4){animation-delay:1.3s}
 .letterCard p:nth-of-type(5){animation-delay:1.5s}
 .letterCard .name{color:#e91e63;font-weight:bold;font-size:17px}
-.emojiLine{font-size:24px;margin:8px 0;letter-spacing:6px;opacity:0;animation:fadeUp .7s 1.7s forwards}
 .catBox{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0 10px;opacity:0;animation:fadeUp .7s .6s forwards}
 .cat{font-size:44px;cursor:pointer;transition:transform .2s;animation:catBounce 1.2s ease-in-out infinite;user-select:none}
 .cat:hover{transform:scale(1.25) rotate(-10deg)}
 @keyframes catBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .catBubble{background:#ffe0ef;border:2px solid #ff8fb8;border-radius:16px;padding:6px 12px;font-size:13px;color:#8b2a5e;min-width:120px;position:relative}
 .catBubble::before{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);border:8px solid transparent;border-left-color:#ff8fb8}
-.giftRow{display:flex;justify-content:center;gap:14px;margin:12px 0;flex-wrap:wrap;opacity:0;animation:fadeUp .7s 1.9s forwards}
-.giftItem{font-size:38px;cursor:pointer;animation:giftWiggle 1.5s ease-in-out infinite;user-select:none;transition:transform .2s}
-.giftItem:nth-child(2){animation-delay:.2s}
-.giftItem:nth-child(3){animation-delay:.4s}
-.giftItem:nth-child(4){animation-delay:.6s}
-.giftItem:hover{transform:scale(1.2)}
-@keyframes giftWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg) scale(1.05)}75%{transform:rotate(8deg) scale(1.05)}}
+
+/* زر الإغلاق + التوقيع */
+.footerRow{
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  margin-top:14px;opacity:0;
+  animation:fadeUp .7s 2.2s forwards;
+}
 .closeBtn{
-  margin-top:10px;padding:10px 24px;font-size:15px;font-weight:bold;
+  padding:10px 24px;font-size:15px;font-weight:bold;
   background:linear-gradient(135deg,#ff6fa8,#ff3d8b);
   color:#fff;border:none;border-radius:24px;cursor:pointer;
-  opacity:0;animation:fadeUp .7s 2.2s forwards, btnPulse 2s 2.2s infinite;
+  animation:btnPulse 2s 2.2s infinite;
 }
 @keyframes btnPulse{0%,100%{box-shadow:0 4px 12px rgba(255,60,140,.4)}50%{box-shadow:0 4px 20px rgba(255,60,140,.85)}}
 .closeBtn:hover{transform:scale(1.05)}
+.signature{
+  color:#1e6fd9;
+  font-weight:bold;
+  font-size:15px;
+  font-family:'Segoe Script','Brush Script MT',cursive;
+  text-shadow:0 1px 3px rgba(30,111,217,.3);
+}
+
 #musicBtn{
   position:fixed;top:14px;left:14px;z-index:200;
   width:48px;height:48px;border-radius:50%;
@@ -128,13 +133,6 @@ body{
   animation:musicFloat 3s ease-in-out infinite;
 }
 @keyframes musicFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.popup{
-  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
-  background:#fff;color:#c2185b;padding:18px 28px;border-radius:18px;
-  font-size:20px;font-weight:bold;box-shadow:0 10px 40px rgba(200,50,120,.5);
-  z-index:300;transition:transform .35s;text-align:center;border:3px solid #ff6fa8;
-}
-.popup.show{transform:translate(-50%,-50%) scale(1)}
 .sparkle{position:fixed;pointer-events:none;font-size:20px;animation:sparkle 1.2s ease-out forwards;z-index:60}
 @keyframes sparkle{0%{transform:scale(0) translate(0,0);opacity:1}100%{transform:scale(1.8) translate(var(--dx),var(--dy));opacity:0}}
 .confetti{position:fixed;width:10px;height:14px;pointer-events:none;z-index:70;animation:confettiFall 2s linear forwards}
@@ -181,24 +179,13 @@ body{
       <br>
       أنتي تستاهلي كل خير وكل سعادة
     </p>
-    
-    <div class="emojiLine">🎂🎈🎁🌷🎀</div>
 
-    <div class="giftRow">
-      <span class="giftItem" onclick="giftClick('🎁','هدية خاصة ليك')">🎁</span>
-      <span class="giftItem" onclick="giftClick('🎈','بالونات ملونة')">🎈</span>
-      <span class="giftItem" onclick="giftClick('🌟','نجوم تلمع')">🌟</span>
-      <span class="giftItem" onclick="giftClick('🍰','كيكة لذيذة')">🍰</span>
+    <div class="footerRow">
+      <button class="closeBtn" onclick="closeLetter()">إغلاق الرسالة</button>
+      <span class="signature">— bhaa</span>
     </div>
-
-    <p style="font-size:14px;color:#a1557e">اضغط على الهدايا للمزيد من المفاجآت</p>
-
-    <p style="font-size:17px;font-weight:bold;color:#d63384">كل الحب والاحترام</p>
-
-    <button class="closeBtn" onclick="closeLetter()">إغلاق الرسالة</button>
   </div>
 </div>
-<div class="popup" id="popup"></div>
 
 <script>
 // ===== موسيقى عيد ميلاد مولّدة داخلياً =====
@@ -314,15 +301,7 @@ function spawnConfetti(){
   }
 }
 
-// ===== نافذة منبثقة =====
-function showPopup(text){
-  const p = document.getElementById('popup');
-  p.textContent = text;
-  p.classList.add('show');
-  setTimeout(()=>p.classList.remove('show'), 2200);
-}
-
-// ===== فتح الرسالة بحركة =====
+// ===== فتح الرسالة =====
 function openLetter(){
   const env = document.getElementById('env');
   env.classList.add('opening');
@@ -348,18 +327,12 @@ function closeLetter(){
 
 // ===== القطة =====
 const catWords = [
-  'أحلى روان بالدنيا!','كل سنة وأنتي طيبة!','!'
+  'هلا روان!','عيد ميلاد سعيد!',' !',
+  'أحلى روان بالدنيا!','كل سنة وأنتي طيبة!',!'
 ];
 function catTalk(){
   const b = document.getElementById('catBubble');
   b.textContent = catWords[Math.floor(Math.random()*catWords.length)];
-  spawnSparkle(window.innerWidth/2, window.innerHeight/2);
-}
-
-// ===== الهدايا =====
-function giftClick(emoji, text){
-  showPopup(emoji + ' ' + text);
-  spawnConfetti();
   spawnSparkle(window.innerWidth/2, window.innerHeight/2);
 }
 </script>
